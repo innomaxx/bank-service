@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.git/
+.gitignore
+.DS_Store
+**/.DS_Store
+.idea/
+tests/
+docs/

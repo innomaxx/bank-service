@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/MaxInno.BankService.Api/MaxInno.BankService.Api.csproj" />
+  <Project Path="src/MaxInno.BankService.Application/MaxInno.BankService.Application.csproj" />
+  <Project Path="src/MaxInno.BankService.Infrastructure/MaxInno.BankService.Infrastructure.csproj" />
+  <Project Path="tests/MaxInno.BankService.Tests/MaxInno.BankService.Tests.csproj" />
+</Solution>

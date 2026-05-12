@@ -1,6 +1,7 @@
 
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 
 using MaxInno.BankService.Api.Web.Middlewares;
 using MaxInno.BankService.Application.Infrastructure;
@@ -35,8 +36,8 @@ using (IServiceScope scope = app.Services.CreateScope())
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-app.UseSwaggerUI(swaggerOptions => swaggerOptions.SwaggerEndpoint("/openapi/v1.json", "BankService API v1"));
 app.MapOpenApi();
+app.MapScalarApiReference();
 
 app.UseHttpsRedirection();
 app.MapControllers();

@@ -21,17 +21,42 @@ public class CsvTransactionParser : ICsvTransactionParser
         });
         csv.Context.RegisterClassMap<CsvTransactionRowMap>();
 
-        csv.Read();
-        csv.ReadHeader();
+        bool hasHeader;
+        try
+        {
+            hasHeader = csv.Read();
+        }
+        catch
+        {
+            yield break;
+        }
 
-        int rowNumber = 1;
+        if (!hasHeader) yield break;
+
+        try
+        {
+            csv.ReadHeader();
+        }
+        catch
+        {
+            yield break;
+        }
+
+        var rowNumber = 1;
         while (true)
         {
             rowNumber++;
             bool hasRow;
             string? readError = null;
-            try { hasRow = csv.Read(); }
-            catch (Exception ex) { hasRow = false; readError = ex.Message; }
+            try
+            {
+                hasRow = csv.Read();
+            }
+            catch (Exception ex)
+            {
+                hasRow = false;
+                readError = ex.Message;
+            }
 
             if (readError is not null)
             {
@@ -55,8 +80,10 @@ public class CsvTransactionParser : ICsvTransactionParser
                 row = new CsvTransactionRow();
                 parseError = ex.Message;
             }
+            
             row.RowNumber = rowNumber;
             row.ParseError = parseError;
+            
             yield return row;
         }
     }

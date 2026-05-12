@@ -16,7 +16,7 @@ namespace MaxInno.BankService.Infrastructure.Persistence.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    CustomerId = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: false),
+                    CustomerId = table.Column<Guid>(type: "uuid", nullable: false),
                     TransactionDate = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     Amount = table.Column<decimal>(type: "numeric(18,4)", precision: 18, scale: 4, nullable: false),
                     Currency = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
@@ -46,7 +46,7 @@ namespace MaxInno.BankService.Infrastructure.Persistence.Migrations
                 table: "transactions",
                 columns: new[] { "CustomerId", "TransactionDate", "Amount", "Currency" },
                 unique: true,
-                filter: "\"ExternalId\" IS NOT NULL");
+                filter: "\"ExternalId\" IS NULL");
         }
 
         /// <inheritdoc />

@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace MaxInno.BankService.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260511125314_ChangeCustomerIdToGuid")]
-    partial class ChangeCustomerIdToGuid
+    [Migration("20260512110819_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -64,11 +64,11 @@ namespace MaxInno.BankService.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("CustomerId", "ExternalId")
                         .IsUnique()
-                        .HasFilter("external_id IS NOT NULL");
+                        .HasFilter("\"ExternalId\" IS NOT NULL");
 
                     b.HasIndex("CustomerId", "TransactionDate", "Amount", "Currency")
                         .IsUnique()
-                        .HasFilter("external_id IS NULL");
+                        .HasFilter("\"ExternalId\" IS NULL");
 
                     b.ToTable("transactions", (string)null);
                 });

@@ -65,7 +65,7 @@ namespace MaxInno.BankService.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("CustomerId", "TransactionDate", "Amount", "Currency")
                         .IsUnique()
-                        .HasFilter("\"ExternalId\" IS NOT NULL");
+                        .HasFilter("\"ExternalId\" IS NULL");
 
                     b.ToTable("transactions", (string)null);
                 });
